@@ -1,0 +1,7 @@
+# .gitignore
+.env
+*.log
+/implementation-docs
+tmp/
+vendor/
+.DS_Store

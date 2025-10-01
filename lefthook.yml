@@ -1,0 +1,24 @@
+pre-commit:
+  parallel: true
+  commands:
+    fmt:
+      glob: "*.go"
+      run: gofmt -l -w {staged_files} && git add {staged_files}
+    vet:
+      glob: "*.go"
+      run: go vet ./...
+    mod-tidy:
+      glob: "go.{mod,sum}"
+      run: go mod tidy
+
+commit-msg:
+  scripts:
+    "validate-commit.sh":
+      runner: bash
+
+pre-push:
+  commands:
+    tests:
+      run: go test ./... -v
+
+colors: true
